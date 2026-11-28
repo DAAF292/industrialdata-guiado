@@ -1,0 +1,68 @@
+{
+  "runs": [
+    {
+      "format": "csv",
+      "repeat": 1,
+      "bytes": 7237020,
+      "peak_rss_bytes": 129585152,
+      "seconds": 0.12944168299964076,
+      "rows": 31692
+    },
+    {
+      "format": "csv",
+      "repeat": 2,
+      "bytes": 7237020,
+      "peak_rss_bytes": 130285568,
+      "seconds": 0.11237032400003955,
+      "rows": 31692
+    },
+    {
+      "format": "csv",
+      "repeat": 3,
+      "bytes": 7237020,
+      "peak_rss_bytes": 130531328,
+      "seconds": 0.21704601799956436,
+      "rows": 31692
+    },
+    {
+      "format": "parquet",
+      "repeat": 1,
+      "bytes": 1210505,
+      "peak_rss_bytes": 162611200,
+      "seconds": 0.10211356400031946,
+      "rows": 31692
+    },
+    {
+      "format": "parquet",
+      "repeat": 2,
+      "bytes": 1210505,
+      "peak_rss_bytes": 163270656,
+      "seconds": 0.1059908870001891,
+      "rows": 31692
+    },
+    {
+      "format": "parquet",
+      "repeat": 3,
+      "bytes": 1210505,
+      "peak_rss_bytes": 165023744,
+      "seconds": 0.10206080399984785,
+      "rows": 31692
+    }
+  ],
+  "medians": [
+    {
+      "format": "csv",
+      "seconds": 0.12944168299964076,
+      "peak_rss_bytes": 130285568.0,
+      "bytes": 7237020.0
+    },
+    {
+      "format": "parquet",
+      "seconds": 0.10211356400031946,
+      "peak_rss_bytes": 163270656.0,
+      "bytes": 1210505.0
+    }
+  ],
+  "method": "Subproceso nuevo por repetición; RSS muestreada cada 20ms; caché de sistema no vaciada; tiempo lectura+agregación excluye importaciones. RSS incluye Python y bibliotecas.",
+  "python": "3.12.9 (main, Apr  8 2025, 01:41:13) [GCC 12.2.0]"
+}

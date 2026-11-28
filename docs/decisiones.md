@@ -16,6 +16,7 @@ Repetid esta ficha para cada decisión relevante. No rellenéis el registro retr
 
 | Recurso / ayuda | URL o identificación | Uso concreto | Comprobación propia | Licencia si procede |
 |---|---|---|---|---|
-| Por completar | | | | |
+| Claude (IA) | Commit `d4202f2`, 07-11-2026 | Implementación de A1–A7 y `tests/test_propios.py` | **Pendiente del alumno:** revisar y poder explicar el código y las pruebas | |
+| Claude Code (IA), Claude Sonnet 5.5 | Sesión del 28-11-2026 | Verificación con Docker, experimentos y borrador de `reports/` y de las secciones 3–5 del notebook | **Pendiente del alumno:** repetir las ejecuciones y revisar las interpretaciones. Limitaciones detectadas en `reports/rendimiento.md` y `reports/pruebas.md` | |
 
 Incluid las ayudas de IA utilizadas y los errores o limitaciones encontrados al verificarlas.

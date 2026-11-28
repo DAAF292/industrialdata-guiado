@@ -1,0 +1,106 @@
+{
+  "captured_at": "2026-11-28T17:47:53.887045+00:00",
+  "state": {
+    "files": {
+      "catalog.json": "f94ce92779df2fbad7fc9559fe468bf20d37a74e1d146a56e7ffc3cb268bc612",
+      "current.json": "01f693df8951ee916c044d934f2ddb203f8c35984e6296ddc7dfa4386594ec74",
+      "escenarios_esperados.json": "13ce3735129a0d2d3da313ab5a7bd2277f6e6e670c3313f7270dfcb94eec3dcc",
+      "late/telemetry_002.jsonl": "c983dbe6063cdac4b753c9dc78cb09212139922e659a75187a5f4539c69e9f9c",
+      "manifest.json": "445114d5aa775530061438494fadb1f5225e18c47e10fce23255091cec21edcf",
+      "raw/maintenance.csv": "8f3506ef59dafc0b37038d572e027f3ec6cb18fe849fbbb0669a89e896bbbc29",
+      "raw/production.csv": "99871688a193e10538e6b90513bb25f45a93835761186597a310d9dd4c14b290",
+      "raw/telemetry_001.jsonl": "e81629120931db6de9cbfba74a1583f25a7d42b74f7347649242a321cc2d99db",
+      "raw/telemetry_002.jsonl": "c983dbe6063cdac4b753c9dc78cb09212139922e659a75187a5f4539c69e9f9c",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/catalog.json": "47321a41b895c920f5f067078e201fca397dc4b058e525b80f8f8967f6a2b17b",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/files.json": "137bace2882d343e3c79103260613cb7495891a8382311c906802a9a8f0b40d2",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/gold/episodes.avro": "052e426f1f629c8613694159ec6c772a30e445309bcefd2ffdfcdb2cb37b2c31",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/gold/episodes.parquet": "0f97bdede3a998bcf736cd51365bc10b9037c871e10ca711577a62689a738e77",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/gold/metrics.parquet": "089e64907326102dab477cac44145c3b42b9caba300d4d1c4ac4d7cdc6f29dd0",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/gold/quality.parquet": "ad337e219f451f294a2a6bd788b6a8c34981d50025e81e1c2598df64c9d907bc",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/quarantine/rejections.json": "436a0ecb1bbc0fb14d9c661694af0d0b851b7b982f9dddeabac3bd91cdc77476",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/report.json": "d1821fb6b89769c7a5553795945c9fe07c48f5ca9bc0314961751ea1e386e2cc",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/silver/maintenance.parquet": "189bc7e4e837e801dcc0f28dc80efa7c155c3a21a357b3acc085ea29e027b187",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/silver/production.parquet": "37b6294ebd24ab6bf3da97c9f1a3304475899e4f70ac84965611578c047346a5",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/silver/telemetry.parquet": "cd6a29519a241907b4a187386c3ec3adc713b88d49a7eddca8a18eb5535e3038",
+      "snapshots/0ddf98463547463db3a7ea80b5db2676/sources.json": "b3866310526c11b3d10c17bbcc031f76c3cf6030a6728ec56b99c79d20254a9d",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/catalog.json": "47321a41b895c920f5f067078e201fca397dc4b058e525b80f8f8967f6a2b17b",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/files.json": "330da3a5950e103a36b968c30372ca1e1b9285e0d5538d8b48a3e9d0f40a861a",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/gold/episodes.avro": "574d022a37d04040ee3a54a6ac6bcbfc54f1f2a4917ec61a83a5ae02f0f126bf",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/gold/episodes.parquet": "0f97bdede3a998bcf736cd51365bc10b9037c871e10ca711577a62689a738e77",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/gold/metrics.parquet": "089e64907326102dab477cac44145c3b42b9caba300d4d1c4ac4d7cdc6f29dd0",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/gold/quality.parquet": "9513ba270f9b942bf6d60a6ddc73a050e7b3eb1b5428cf584cef0a0f066b8abc",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/quarantine/rejections.json": "436a0ecb1bbc0fb14d9c661694af0d0b851b7b982f9dddeabac3bd91cdc77476",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/report.json": "e19e9f1c4c8c2203ad9a3ebf0b09d1ed5a03dfa5248e8c60879cefe880e9ef04",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/silver/maintenance.parquet": "189bc7e4e837e801dcc0f28dc80efa7c155c3a21a357b3acc085ea29e027b187",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/silver/production.parquet": "37b6294ebd24ab6bf3da97c9f1a3304475899e4f70ac84965611578c047346a5",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/silver/telemetry.parquet": "8b8b501c4f2e6f5a38068aace3cf428871c8bac3f73487988de67d26a916beea",
+      "snapshots/9893c3549897472dbcfac107b6b0ad8e/sources.json": "8bee05012c0ea4310b6b2cea05088fb106c12727e407959cb4389ecf687e30d7",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/catalog.json": "47321a41b895c920f5f067078e201fca397dc4b058e525b80f8f8967f6a2b17b",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/files.json": "90374b6a88fee7dea366c1dc49561afbc74565e4aaf57cdd5210a5e4828c0671",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/gold/episodes.avro": "2f6712a78c7e0168ed3d433f35924aa7ee60f181fbc2abba0965b8df1f49f713",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/gold/episodes.parquet": "0f97bdede3a998bcf736cd51365bc10b9037c871e10ca711577a62689a738e77",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/gold/metrics.parquet": "089e64907326102dab477cac44145c3b42b9caba300d4d1c4ac4d7cdc6f29dd0",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/gold/quality.parquet": "9513ba270f9b942bf6d60a6ddc73a050e7b3eb1b5428cf584cef0a0f066b8abc",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/quarantine/rejections.json": "436a0ecb1bbc0fb14d9c661694af0d0b851b7b982f9dddeabac3bd91cdc77476",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/report.json": "41ef76705f1aaddb49d026fc881d958b902245c8d4669887ad049c52b18a8fe4",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/silver/maintenance.parquet": "189bc7e4e837e801dcc0f28dc80efa7c155c3a21a357b3acc085ea29e027b187",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/silver/production.parquet": "37b6294ebd24ab6bf3da97c9f1a3304475899e4f70ac84965611578c047346a5",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/silver/telemetry.parquet": "8b8b501c4f2e6f5a38068aace3cf428871c8bac3f73487988de67d26a916beea",
+      "snapshots/b5eaed54d36a4127a7dec3314b0573e0/sources.json": "8bee05012c0ea4310b6b2cea05088fb106c12727e407959cb4389ecf687e30d7"
+    },
+    "tables": {
+      "machines": [
+        "{\"location\": \"L01\", \"machine_id\": \"M01\", \"machine_type\": \"motor\"}",
+        "{\"location\": \"L01\", \"machine_id\": \"M02\", \"machine_type\": \"motor\"}",
+        "{\"location\": \"L01\", \"machine_id\": \"M03\", \"machine_type\": \"bomba\"}",
+        "{\"location\": \"L01\", \"machine_id\": \"M04\", \"machine_type\": \"bomba\"}",
+        "{\"location\": \"L01\", \"machine_id\": \"M05\", \"machine_type\": \"compresor\"}",
+        "{\"location\": \"L01\", \"machine_id\": \"M06\", \"machine_type\": \"compresor\"}"
+      ],
+      "sensors": [
+        "{\"expected_period_s\": 60, \"machine_id\": \"M01\", \"operational_max\": 10, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M01_power\", \"unit\": \"kW\", \"variable\": \"power\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M01\", \"operational_max\": 5, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M01_vibration\", \"unit\": \"mm/s\", \"variable\": \"vibration\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M01\", \"operational_max\": 80, \"operational_min\": 0, \"physical_max\": 200, \"physical_min\": -40, \"sensor_id\": \"M01_temperature\", \"unit\": \"\\u00b0C\", \"variable\": \"temperature\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M02\", \"operational_max\": 10, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M02_power\", \"unit\": \"kW\", \"variable\": \"power\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M02\", \"operational_max\": 5, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M02_vibration\", \"unit\": \"mm/s\", \"variable\": \"vibration\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M02\", \"operational_max\": 80, \"operational_min\": 0, \"physical_max\": 200, \"physical_min\": -40, \"sensor_id\": \"M02_temperature\", \"unit\": \"\\u00b0C\", \"variable\": \"temperature\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M03\", \"operational_max\": 10, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M03_power\", \"unit\": \"kW\", \"variable\": \"power\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M03\", \"operational_max\": 5, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M03_vibration\", \"unit\": \"mm/s\", \"variable\": \"vibration\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M03\", \"operational_max\": 80, \"operational_min\": 0, \"physical_max\": 200, \"physical_min\": -40, \"sensor_id\": \"M03_temperature\", \"unit\": \"\\u00b0C\", \"variable\": \"temperature\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M03\", \"operational_max\": 9, \"operational_min\": 1, \"physical_max\": 50, \"physical_min\": 0, \"sensor_id\": \"M03_pressure\", \"unit\": \"bar\", \"variable\": \"pressure\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M04\", \"operational_max\": 10, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M04_power\", \"unit\": \"kW\", \"variable\": \"power\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M04\", \"operational_max\": 5, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M04_vibration\", \"unit\": \"mm/s\", \"variable\": \"vibration\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M04\", \"operational_max\": 80, \"operational_min\": 0, \"physical_max\": 200, \"physical_min\": -40, \"sensor_id\": \"M04_temperature\", \"unit\": \"\\u00b0C\", \"variable\": \"temperature\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M04\", \"operational_max\": 9, \"operational_min\": 1, \"physical_max\": 50, \"physical_min\": 0, \"sensor_id\": \"M04_pressure\", \"unit\": \"bar\", \"variable\": \"pressure\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M05\", \"operational_max\": 10, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M05_power\", \"unit\": \"kW\", \"variable\": \"power\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M05\", \"operational_max\": 5, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M05_vibration\", \"unit\": \"mm/s\", \"variable\": \"vibration\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M05\", \"operational_max\": 80, \"operational_min\": 0, \"physical_max\": 200, \"physical_min\": -40, \"sensor_id\": \"M05_temperature\", \"unit\": \"\\u00b0C\", \"variable\": \"temperature\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M05\", \"operational_max\": 9, \"operational_min\": 1, \"physical_max\": 50, \"physical_min\": 0, \"sensor_id\": \"M05_pressure\", \"unit\": \"bar\", \"variable\": \"pressure\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M06\", \"operational_max\": 10, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M06_power\", \"unit\": \"kW\", \"variable\": \"power\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M06\", \"operational_max\": 5, \"operational_min\": 0, \"physical_max\": 100, \"physical_min\": 0, \"sensor_id\": \"M06_vibration\", \"unit\": \"mm/s\", \"variable\": \"vibration\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M06\", \"operational_max\": 80, \"operational_min\": 0, \"physical_max\": 200, \"physical_min\": -40, \"sensor_id\": \"M06_temperature\", \"unit\": \"\\u00b0C\", \"variable\": \"temperature\"}",
+        "{\"expected_period_s\": 60, \"machine_id\": \"M06\", \"operational_max\": 9, \"operational_min\": 1, \"physical_max\": 50, \"physical_min\": 0, \"sensor_id\": \"M06_pressure\", \"unit\": \"bar\", \"variable\": \"pressure\"}"
+      ],
+      "catalog_settings": [
+        "{\"key\": \"end\", \"value\": \"2026-01-13T00:00:00Z\"}",
+        "{\"key\": \"idle_kw\", \"value\": 0.1}",
+        "{\"key\": \"start\", \"value\": \"2026-01-12T00:00:00Z\"}",
+        "{\"key\": \"version\", \"value\": \"1.0\"}",
+        "{\"key\": \"windows\", \"value\": [{\"end_utc\": \"2026-01-13T00:00:00Z\", \"machine_id\": \"M01\", \"start_utc\": \"2026-01-12T00:00:00Z\"}, {\"end_utc\": \"2026-01-13T00:00:00Z\", \"machine_id\": \"M02\", \"start_utc\": \"2026-01-12T00:00:00Z\"}, {\"end_utc\": \"2026-01-13T00:00:00Z\", \"machine_id\": \"M03\", \"start_utc\": \"2026-01-12T00:00:00Z\"}, {\"end_utc\": \"2026-01-13T00:00:00Z\", \"machine_id\": \"M04\", \"start_utc\": \"2026-01-12T00:00:00Z\"}, {\"end_utc\": \"2026-01-13T00:00:00Z\", \"machine_id\": \"M05\", \"start_utc\": \"2026-01-12T00:00:00Z\"}, {\"end_utc\": \"2026-01-13T00:00:00Z\", \"machine_id\": \"M06\", \"start_utc\": \"2026-01-12T00:00:00Z\"}]}"
+      ],
+      "runs": [
+        "{\"error\": null, \"finished_at\": \"2026-11-28T17:47:23.399599+00:00\", \"run_id\": \"9893c3549897472dbcfac107b6b0ad8e\", \"started_at\": \"2026-11-28T17:47:20.358402+00:00\", \"status\": \"success\", \"summary\": {\"accepted_new\": 31691, \"canonical_rows\": 31691, \"catalog_source\": \"PostgreSQL\", \"duplicates\": 1, \"episodes\": 6, \"finished_at\": \"2026-11-28T17:47:23.343700Z\", \"input\": 31697, \"rejected\": 5, \"run_id\": \"9893c3549897472dbcfac107b6b0ad8e\", \"started_at\": \"2026-11-28T17:47:20.358402Z\", \"status\": \"success\"}}",
+        "{\"error\": null, \"finished_at\": \"2026-11-28T17:47:42.799538+00:00\", \"run_id\": \"b5eaed54d36a4127a7dec3314b0573e0\", \"started_at\": \"2026-11-28T17:47:40.010391+00:00\", \"status\": \"success\", \"summary\": {\"accepted_new\": 0, \"canonical_rows\": 31691, \"catalog_source\": \"PostgreSQL\", \"duplicates\": 31692, \"episodes\": 6, \"finished_at\": \"2026-11-28T17:47:42.759405Z\", \"input\": 31697, \"rejected\": 5, \"run_id\": \"b5eaed54d36a4127a7dec3314b0573e0\", \"started_at\": \"2026-11-28T17:47:40.010391Z\", \"status\": \"success\"}}",
+        "{\"error\": null, \"finished_at\": \"2026-11-28T17:47:50.395819+00:00\", \"run_id\": \"0ddf98463547463db3a7ea80b5db2676\", \"started_at\": \"2026-11-28T17:47:47.452133+00:00\", \"status\": \"success\", \"summary\": {\"accepted_new\": 1, \"canonical_rows\": 31692, \"catalog_source\": \"PostgreSQL\", \"duplicates\": 31692, \"episodes\": 6, \"finished_at\": \"2026-11-28T17:47:50.353286Z\", \"input\": 31698, \"rejected\": 5, \"run_id\": \"0ddf98463547463db3a7ea80b5db2676\", \"started_at\": \"2026-11-28T17:47:47.452133Z\", \"status\": \"success\"}}"
+      ]
+    },
+    "profiles": {
+      "demo": {
+        "canonical_rows": 31692,
+        "episodes": 6
+      }
+    },
+    "canonical_rows": 31692,
+    "episodes": 6
+  }
+}
