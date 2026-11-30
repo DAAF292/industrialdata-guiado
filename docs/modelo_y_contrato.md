@@ -52,6 +52,28 @@ En PostgreSQL están `machines`, `sensors`, `catalog_settings` (clave y valor JS
 - **(máquina, variable) → sensor es una función parcial:** `UNIQUE(machine_id, variable)` impide dos sensores de la misma variable. Es parcial porque un motor no tiene presión.
 - Producción: varios intervalos por máquina, sin solapes. Mantenimiento: varios registros por máquina.
 
+## Fuentes y originales
+
+### Por qué JSON Lines, CSV y SQL son fuentes distintas
+
+No cambian solo de extensión: representan datos de forma diferente, fallan de forma diferente y el pipeline las trata de forma diferente.
+
+| Fuente | Cómo representa los datos | Qué garantiza por sí misma | Cómo la trata el sistema |
+|---|---|---|---|
+| Telemetría en JSON Lines | Un objeto por línea, con nombres de campo y tipos JSON (texto, número, booleano) | Nada entre líneas: ni esquema común ni claves | Valida línea a línea; una línea inválida va a cuarentena y las demás siguen |
+| Producción y mantenimiento en CSV | Tabla de texto con una cabecera | Ni tipos ni claves: todo llega como texto | Exige la cabecera exacta y convierte fechas, enteros y booleanos; un error aborta la carga |
+| Catálogo en PostgreSQL (SQL) | Tablas relacionadas que se consultan, no un fichero que se lee | Tipos y restricciones del esquema, como claves y `UNIQUE(machine_id, variable)` | Se consulta en cada carga y se guarda una copia en la instantánea (`catalog.json`) |
+
+La telemetría son muchos registros independientes que pueden llegar con errores o tarde. Producción y mantenimiento son tablas pequeñas y planas que se usan completas: aceptar solo una parte podría dar totales de unidades o clasificaciones de paradas equivocados. El catálogo es la referencia contra la que se validan las otras fuentes, así que necesita relaciones y restricciones.
+
+### Por qué se conserva el original
+
+- **Trazabilidad:** cada fila aceptada y cada rechazo apunta a fichero, línea y SHA256. Sin el original no se podría comprobar de dónde salió un valor que justifica una incidencia.
+- **Silver no permite reconstruirlo:** normaliza las fechas, guarda las observaciones consolidadas y deja fuera los duplicados y los rechazos.
+- **Revisar decisiones:** ante un conflicto prevalece el primer valor aceptado, pero eso no demuestra que sea el correcto. El original y la cuarentena permiten investigarlo.
+- **Reprocesar:** si cambian las reglas o el catálogo, se puede volver a calcular desde los mismos datos en un `DATA_ROOT` nuevo.
+- **Detectar cambios:** cada carga compara el SHA256 de las fuentes ya consolidadas y se detiene si alguna cambió o falta. Esto detecta la alteración, pero no sustituye a una copia de seguridad.
+
 ## Contratos
 
 ### Tiempo
