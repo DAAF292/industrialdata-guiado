@@ -1,6 +1,6 @@
 # Informe técnico de IndustrialData
 
-**Alumno:** Diego [COMPLETAR APELLIDOS] · **Módulo:** Sistemas de Big Data, UT1 / RA1 · **Centro:** IES Ataulfo Argenta · **Curso:** 2026–2027
+**Alumno:** Diego Andrés Afanador · **Módulo:** Sistemas de Big Data, UT1 / RA1 · **Centro:** IES Ataulfo Argenta · **Curso:** 2026–2027
 **Repositorio:** https://github.com/DAAF292/industrialdata-guiado · **Versión entregada:** etiqueta `v1.0`
 
 > **Autoría y ayudas.** La infraestructura, el simulador, el catálogo, la lectura y publicación, el panel y los scripts de medición son material proporcionado. Las funciones A1–A7, las pruebas propias, las verificaciones, el análisis y la redacción de este informe se han hecho con ayuda de IA (Claude). El detalle está en el apartado 7.
@@ -299,17 +299,23 @@ A esto se suman unos 17 MB mensuales de CSV de producción. **Cada ejecución pu
 | Ayuda | Uso | Verificación realizada |
 |---|---|---|
 | Claude, 07-11-2026 | A1–A7 y `tests/test_propios.py` (commit `d4202f2`) | Pruebas con Docker, equivalencia con Spark |
-| Claude Code, 28 y 30-11-2026 | Ejecución de verificaciones y experimentos; notebook, documentos e informe | Cifras tomadas de salidas y JSON de las ejecuciones |
+| Claude Code, 28 y 30-11-2026 | Ejecución de verificaciones y experimentos; notebook, documentos, informe y vídeo | Cifras tomadas de salidas y JSON de las ejecuciones |
 
 Las verificaciones de esta tabla las **ejecutó el asistente de IA**. La comprensión del código se comprobará en la defensa.
 
-**Comprobaciones propias del alumno:** [COMPLETAR solo con lo que hayas comprobado personalmente].
+**Comprobaciones propias del alumno:** he comprobado que las métricas extraídas concuerdan con las premisas planteadas en el proyecto. He auditado el desarrollo, decidiendo qué hacer y cómo, y se lo he solicitado a la IA.
 
 ### 7.3 Aportaciones y planificación
 
-El historial de Git registra: plantilla inicial (06-11), implementación de A1–A7 y pruebas (07-11, un solo commit), documentación de la verificación y los experimentos (28-11) y cierre de la documentación (30-11). Este historial no sustituye a un tablero de seguimiento ni demuestra un desarrollo por etapas.
+**Tablero, issues y revisiones:** no llevé tablero ni issues durante el proyecto, y no hay revisiones documentadas.
 
-**Tablero, issues y revisiones:** [COMPLETAR con enlaces reales; si no se llevó seguimiento, indicarlo].
+| Fecha | Aportación registrada en Git |
+|---|---|
+| 07-11 | [A1–A7 y pruebas propias, en un solo commit](https://github.com/DAAF292/industrialdata-guiado/commit/d4202f2) |
+| 28-11 | [Documentación de la verificación y los experimentos](https://github.com/DAAF292/industrialdata-guiado/commit/ba82fe0) |
+| 30-11 | [Informe, modelo, hallazgos y README](https://github.com/DAAF292/industrialdata-guiado/commit/de1b879) |
+
+La ayuda de IA en estas aportaciones se declara en el apartado 7.2. Este historial no sustituye a un tablero de seguimiento ni demuestra un desarrollo por etapas.
 
 ## Anexos
 
@@ -335,4 +341,4 @@ Panel: http://localhost:8503
 
 ### C. Evidencias
 
-Notebook ejecutado: `notebooks/01_evidencias_guiadas.ipynb`. Mediciones: `reports/evidencias/`. Pruebas: `reports/pruebas.md`. Rendimiento: `reports/rendimiento.md`. Vídeo de 3–5 minutos: [COMPLETAR ENLACE].
+Notebook ejecutado: `notebooks/01_evidencias_guiadas.ipynb`. Mediciones: `reports/evidencias/`. Pruebas: `reports/pruebas.md`. Rendimiento: `reports/rendimiento.md`. [Vídeo de demostración](https://github.com/DAAF292/industrialdata-guiado/blob/1752f1a782d295128d890000bae9360516a2b91b/docs/demo_industrialdata.webm) (4:31, sin voz; grabación automatizada de un navegador, hecha con ayuda de IA).

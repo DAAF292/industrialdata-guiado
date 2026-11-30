@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>IndustrialData · Rótulos del vídeo</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #101820; color: #f2f4f7; font-family: 'Segoe UI', sans-serif; }
+  section { display: none; max-width: 1000px; padding: 40px; }
+  section.activo { display: block; }
+  h1 { font-size: 44px; margin: 0 0 28px; color: #7db7ff; }
+  li, p { font-size: 28px; line-height: 1.5; }
+  small { position: fixed; right: 20px; bottom: 14px; color: #66727f; font-size: 14px; }
+</style>
+<body>
+<section>
+  <h1>1 · IndustrialData</h1>
+  <p>Diego Andrés Afanador · Sistemas de Big Data, UT1 / RA1</p>
+  <ul>
+    <li>Planta <b>ficticia</b> y datos <b>sintéticos</b></li>
+    <li>¿Qué máquinas presentan anomalías y cuándo?</li>
+    <li>¿Cuándo hay paradas o consumo sin producción?</li>
+    <li>¿Qué equipos gastan más energía por unidad correcta?</li>
+    <li>¿Qué conclusiones limitan los datos?</li>
+  </ul>
+</section>
+<section>
+  <h1>2 · Arquitectura y autoría</h1>
+  <ul>
+    <li>Fuentes → validación → Silver → reglas → Gold → panel</li>
+    <li><b>Proporcionado:</b> Docker, simulador, catálogo, publicación, panel y scripts</li>
+    <li><b>Práctica:</b> A1–A7, pruebas propias y análisis</li>
+    <li><b>Ayuda de IA (Claude):</b> A1–A7, pruebas, verificaciones, documentación y este vídeo (grabación automatizada)</li>
+  </ul>
+</section>
+<section>
+  <h1>3 · Repetir una carga no duplica datos</h1>
+  <p>A continuación se ejecuta otra vez el pipeline. Hay que fijarse en:</p>
+  <ul>
+    <li><b>accepted_new = 0</b></li>
+    <li>entradas = nuevas + duplicadas + rechazadas</li>
+    <li>31 698 = 0 + 31 693 + 5</li>
+    <li>31 692 observaciones y 6 episodios</li>
+  </ul>
+</section>
+<section>
+  <h1>4 · Estado e incidencias</h1>
+  <ul>
+    <li>Seis episodios, cada uno con su máquina, regla e intervalo</li>
+    <li>Cada episodio permite consultar sus filas de evidencia</li>
+    <li>Una alerta por umbral <b>no</b> es un fallo confirmado</li>
+  </ul>
+</section>
+<section>
+  <h1>5 · Producción y energía</h1>
+  <ul>
+    <li>kW es potencia; kWh es energía (potencia a lo largo del tiempo)</li>
+    <li>M04, 04:00 UTC: consume sin producir 10 minutos</li>
+    <li>Su energía por unidad sube un <b>20 %</b> en esa hora</li>
+    <li>En el total del día la diferencia es solo del <b>0,7 %</b></li>
+  </ul>
+</section>
+<section>
+  <h1>6 · Calidad y trazabilidad</h1>
+  <ul>
+    <li>M03: faltan 10 muestras de temperatura</li>
+    <li>Un hueco <b>no</b> demuestra que la máquina estuviera parada</li>
+    <li>5 rechazos, cada uno con motivo, fichero y línea</li>
+  </ul>
+</section>
+<section>
+  <h1>7 · Resultados</h1>
+  <ul>
+    <li>Un hueco de potencia provocado simularía un <b>18 %</b> de mejora falsa: el sistema responde «no evaluable»</li>
+    <li>Parquet ocupa unas 6 veces menos que CSV, pero usa <b>más memoria pico</b></li>
+    <li>pandas y Spark coinciden. Spark es <b>local[2]</b>, no un clúster</li>
+    <li>79 de 79 pruebas correctas</li>
+  </ul>
+</section>
+<section>
+  <h1>8 · Límites y siguientes pasos</h1>
+  <ul>
+    <li>No se aplican las ventanas planificadas ni se guardan como paradas los periodos desconocidos</li>
+    <li>Se procesa en memoria y las instantáneas se acumulan</li>
+    <li>Antes de una planta real: validar umbrales y medir falsas alarmas</li>
+  </ul>
+</section>
+<small>← →</small>
+<script>
+  const cards = [...document.querySelectorAll('section')];
+  let current = 0;
+  const show = i => {
+    current = Math.max(0, Math.min(cards.length - 1, i));
+    cards.forEach((c, n) => c.classList.toggle('activo', n === current));
+  };
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  show(Number(location.hash.slice(1)) || 0);
+</script>
+</body>
+</html>

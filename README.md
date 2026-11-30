@@ -4,7 +4,7 @@
 
 Plataforma reproducible que integra telemetría, producción y mantenimiento de una planta **ficticia** con datos **sintéticos**. Detecta incidencias con reglas explicables, calcula energía e indicadores y muestra qué conclusiones limitan los datos.
 
-[Informe técnico](reports/informe.pdf) · [Modelo y diccionario](docs/modelo_y_contrato.md) · [Pruebas P01–P11](reports/pruebas.md) · [Rendimiento y coste](reports/rendimiento.md) · [Notebook](notebooks/01_evidencias_guiadas.ipynb)
+[Informe técnico](reports/informe.pdf) · [Modelo y diccionario](docs/modelo_y_contrato.md) · [Pruebas P01–P11](reports/pruebas.md) · [Rendimiento y coste](reports/rendimiento.md) · [Notebook](notebooks/01_evidencias_guiadas.ipynb) · [Vídeo](docs/demo_industrialdata.webm) (4:31, sin voz; [cómo se grabó](docs/guion_video.md))
 
 ## El problema
 
