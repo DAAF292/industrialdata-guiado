@@ -150,6 +150,12 @@ La producción se busca por máquina entre intervalos no solapados, sin producto
 | Paradas | s | episodio | muestras con producción cero conocida y potencia ≤ 0,1 kW, al menos 10 seguidas; planificada o imprevista | producción desconocida | `test_expected_episodes`, `test_A4_*` |
 | Incidencias | n.º, duración, regla, severidad | máquina y regla | temperatura ≥ 5 muestras sobre el límite; vibración ≥ 3; hueco, consumo o parada ≥ 10 | — | `test_expected_episodes` |
 
+### Filtros y duración de paradas
+
+- **Panel:** filtra por máquina y por periodo en horas UTC. Las métricas se seleccionan por la hora de inicio; los episodios, si intersectan el periodo, y muestran su duración completa. La cobertura por sensor es la del histórico completo, y los rechazos y la reconciliación, los de la última carga.
+- **Indicadores:** la cobertura usa solo observaciones aceptadas; la energía, solo potencia aceptada; la intensidad y el rechazo de producción, las unidades de producción de la misma máquina y hora.
+- **Duración de paradas:** suma de `duration_s` por clase (`planned_stop`, `unplanned_stop`). Una muestra no puede pertenecer a ambas clases, así que no hay doble cómputo dentro de una máquina. En la referencia: 600 s planificadas y 600 s imprevistas. El estado desconocido es de 0 s porque potencia y producción están completas; el sistema no lo publica como indicador.
+
 ## Límites conocidos del modelo
 
 - El análisis usa el periodo completo del catálogo como operación planificada: **no aplica las ventanas `windows`**. No distingue una parada fuera de horario.

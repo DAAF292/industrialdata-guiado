@@ -21,6 +21,6 @@ Cada alumno desarrolla el proyecto completo en un repositorio de su propia cuent
 
 ## Registro de trabajo
 
-No se llevó un registro de trabajo durante el proyecto. Las aportaciones registradas en Git están en el apartado 7.3 del [informe](reports/informe.md).
+No se llevó un registro de trabajo durante el proyecto. El [registro de aportaciones](docs/aportaciones.md) se recopiló al final a partir del historial de Git.
 
 Debes poder explicar el flujo completo. El número de commits no mide por sí solo el aprendizaje. Entrega al profesor la URL de tu repositorio y dale acceso si es privado.

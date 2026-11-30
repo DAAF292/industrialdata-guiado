@@ -108,6 +108,8 @@ Un hueco superior a 1,5 cadencias interrumpe la secuencia. El fin de un episodio
 
 **Limitación:** salvo en la intensidad, el resultado de las reglas es verdadero o falso. El estado «no evaluable» no se guarda en los episodios: hay que deducirlo de la cobertura.
 
+**Duración de las paradas en la referencia:** 600 s planificadas (M05) y 600 s imprevistas (M06), sin solapes. Hay 0 s de estado de parada desconocido, porque potencia y producción tienen cobertura completa en las 144 horas-máquina; las 10 marcas ausentes son de temperatura (M03). Esta última cifra se comprueba sobre Gold: el sistema no genera un indicador de periodos desconocidos.
+
 ### 3.4 Energía, publicación y datos tardíos
 
 La energía se integra reteniendo la potencia de la muestra izquierda: E = Σ pᵢ · Δtᵢ / 3600, con Δt en segundos. Solo cuentan pares separados como máximo 90 s, recortados a la hora analizada, y no se extrapola tras la última muestra. Potencia (kW) y energía (kWh) son magnitudes distintas.
@@ -269,7 +271,8 @@ A esto se suman unos 17 MB mensuales de CSV de producción. **Cada ejecución pu
 - La severidad es siempre didáctica y el panel muestra UTC.
 - El pipeline relee los originales y procesa todo en memoria; las instantáneas se acumulan.
 - Reaplicar el catálogo no actualiza límites físicos ni unidades de sensores existentes. Un cambio de catálogo requiere un `DATA_ROOT` nuevo.
-- No se ha probado un reinicio de Windows ni el filtro horario del panel.
+- La tabla de evidencia del panel proporcionado incluye además la muestra del instante final (`<= end_utc`): un episodio de 5 muestras enseña 6 filas. El episodio está bien calculado como `[inicio, fin)`.
+- No se ha probado un reinicio de Windows.
 
 ### 6.2 Antes de conectar una planta real
 
@@ -314,8 +317,9 @@ Las verificaciones de esta tabla las **ejecutó el asistente de IA**. La compren
 | 07-11 | [A1–A7 y pruebas propias, en un solo commit](https://github.com/DAAF292/industrialdata-guiado/commit/d4202f2) |
 | 28-11 | [Documentación de la verificación y los experimentos](https://github.com/DAAF292/industrialdata-guiado/commit/ba82fe0) |
 | 30-11 | [Informe, modelo, hallazgos y README](https://github.com/DAAF292/industrialdata-guiado/commit/de1b879) |
+| 30-11 | [Vídeo](https://github.com/DAAF292/industrialdata-guiado/commit/1752f1a), [datos de entrega](https://github.com/DAAF292/industrialdata-guiado/commit/28a5861) y [cierre tras la revisión](https://github.com/DAAF292/industrialdata-guiado/commit/86f8415) |
 
-La ayuda de IA en estas aportaciones se declara en el apartado 7.2. Este historial no sustituye a un tablero de seguimiento ni demuestra un desarrollo por etapas.
+La ayuda de IA en estas aportaciones se declara en el apartado 7.2. Este historial no sustituye a un tablero de seguimiento ni demuestra un desarrollo por etapas. El registro completo está en `docs/aportaciones.md`.
 
 ## Anexos
 
@@ -333,12 +337,18 @@ docker compose run --rm pipeline python -m pytest -q
 
 Panel: http://localhost:8503
 
-### B. Capturas del panel
+### B. Diagramas de arquitectura y modelo
+
+![Arquitectura y flujo de datos](figuras/arquitectura.svg)
+
+![Modelo de datos y cardinalidades](figuras/modelo.svg)
+
+### C. Capturas del panel
 
 ![Estado e incidencias](../docs/capturas/panel_incidencias.jpg)
 
 ![Calidad y trazabilidad](../docs/capturas/panel_calidad.jpg)
 
-### C. Evidencias
+### D. Evidencias
 
 Notebook ejecutado: `notebooks/01_evidencias_guiadas.ipynb`. Mediciones: `reports/evidencias/`. Pruebas: `reports/pruebas.md`. Rendimiento: `reports/rendimiento.md`. [Vídeo de demostración](https://github.com/DAAF292/industrialdata-guiado/blob/1752f1a782d295128d890000bae9360516a2b91b/docs/demo_industrialdata.webm) (4:31, sin voz; grabación automatizada de un navegador, hecha con ayuda de IA).

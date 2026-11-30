@@ -1,6 +1,6 @@
 # Verificación
 
-Ejecutada con Docker el 28-11-2026 y el 30-11-2026. El código de la práctica es el del commit `d4202f2`. Las ejecuciones las lanzó el asistente de IA.
+Ejecutada con Docker el 28-11-2026 y el 30-11-2026. El código de la práctica es el del commit `d4202f2`, sin cambios en las versiones posteriores. Las ejecuciones las lanzó el asistente de IA.
 
 ## Resultados
 
@@ -15,7 +15,12 @@ Ejecutada con Docker el 28-11-2026 y el 30-11-2026. El código de la práctica e
 | 28-11 | Spark frente a pandas | Equivalentes en tres tamaños ([rendimiento](rendimiento.md)) |
 | 30-11 | Reinicio de Docker Desktop (`docker desktop restart`) sin regenerar datos | Mismos recuentos y mismo SHA256 de `current.json` ([antes](evidencias/persistence_motor_before.json), [después](evidencias/persistence_motor_after.json)). No se reinició Windows |
 | 30-11 | Clon limpio de GitHub (commit `ba82fe0`), proyecto, volumen y puerto nuevos | Configuración, construcción, servicios, infraestructura, simulador, pipeline (6 episodios), 79 de 79 pruebas y panel HTTP 200. La construcción pudo reutilizar la caché de capas de Docker |
-| 30-11 | Panel: tres vistas y filtro de máquinas | Correcto; al quitar M01 los episodios pasan de 6 a 5; sin errores de consola. No se probó el filtro de periodo |
+| 30-11 | Panel: tres vistas y filtro de máquinas | Correcto; al quitar M01 los episodios pasan de 6 a 5; sin errores de consola. En esta revisión no se probó el filtro de periodo |
+| 30-11 | Clon limpio desde GitHub de `28a5861`, proyecto, volumen y puerto temporales | Simulador, carga (31 697 entradas), repetición (0 nuevas), lote tardío (1 nueva), persistencia al recrear contenedores, 79 de 79 pruebas y panel HTTP 200. La construcción pudo usar la caché |
+| 30-11 | Escenarios en ese clon | Los 6 episodios coinciden con `escenarios_esperados.json` en máquina, regla, inicio y fin |
+| 30-11 | Fallo controlado manual en ese clon: cabecera alterada en `production.csv` ya consolidado | Código de salida 1, informe `failed` con `run_id` y `current.json` sin cambios |
+| 30-11 | Spark frente a pandas en ese clon | Equivalentes: 31 692 filas y 150 grupos |
+| 30-11 | Filtro de periodo del panel | Completo: 6 episodios; desde las 03 h: 4; de las 03 h a las 04 h inclusive: 2 |
 
 ## Pruebas de aceptación
 

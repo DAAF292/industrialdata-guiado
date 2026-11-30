@@ -6,6 +6,22 @@ Plataforma reproducible que integra telemetría, producción y mantenimiento de 
 
 [Informe técnico](reports/informe.pdf) · [Modelo y diccionario](docs/modelo_y_contrato.md) · [Pruebas P01–P11](reports/pruebas.md) · [Rendimiento y coste](reports/rendimiento.md) · [Notebook](notebooks/01_evidencias_guiadas.ipynb) · [Vídeo](docs/demo_industrialdata.webm) (4:31, sin voz; [cómo se grabó](docs/guion_video.md))
 
+## Entrega y evidencias
+
+Versión de entrega: etiqueta `v1.0`.
+
+| Qué se pide | Dónde está |
+|---|---|
+| Informe técnico (10 páginas sin anexos) | [informe.pdf](reports/informe.pdf) · [fuente](reports/informe.md) |
+| Vídeo de 3–5 minutos | [4:31, sin voz](docs/demo_industrialdata.webm) · [cómo se grabó](docs/guion_video.md) |
+| A1–A6 y A7 | [alumno.py](src/industrialdata/alumno.py) · [experimentos.py](src/industrialdata/experimentos.py) |
+| Pruebas propias y aceptación P01–P11 | [test_propios.py](tests/test_propios.py) · [pruebas.md](reports/pruebas.md) |
+| Modelo, diccionario e indicadores | [modelo_y_contrato.md](docs/modelo_y_contrato.md) |
+| Formatos, motores, volúmenes y coste | [rendimiento.md](reports/rendimiento.md) · [evidencias JSON](reports/evidencias/) · [notebook](notebooks/01_evidencias_guiadas.ipynb) |
+| Muestra y escenarios de referencia | [sample_data/](sample_data/README.md) |
+| Aportaciones individuales | [aportaciones.md](docs/aportaciones.md) |
+| Ayudas utilizadas, incluida IA | [decisiones.md](docs/decisiones.md) y apartado 7 del informe |
+
 ## El problema
 
 Las mediciones, los partes de producción y el mantenimiento están separados. Hay duplicados, llegadas tardías, conflictos, entradas inválidas y sensores que dejan de informar. El responsable de planta necesita saber qué máquinas presentan anomalías, cuándo hay paradas, qué equipos consumen más energía por unidad correcta y qué conclusiones no se pueden sacar.
@@ -120,6 +136,7 @@ Spark se ejecuta en **modo local** (`local[2]`). El notebook **lee** los resulta
 - El proceso trabaja en memoria y cada carga publica una copia completa sin política de retención.
 - Spark en modo local no demuestra escalabilidad distribuida, y la comparación con pandas no lee las mismas columnas.
 - El panel muestra las fechas en UTC.
+- La tabla de evidencia del panel proporcionado enseña una fila de más: la muestra del instante final del episodio.
 
 ## Estructura
 
