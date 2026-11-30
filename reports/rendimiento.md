@@ -2,7 +2,7 @@
 
 Mediciones del 28-11-2026 sobre el código de la rama `feature/a1-a7-implementacion` (commit `d4202f2`). Los datos son **sintéticos**. Los JSON originales están en [`evidencias/`](evidencias/). Las cifras en MB son decimales (1 MB = 10⁶ bytes).
 
-> Borrador redactado con ayuda de IA. Las interpretaciones están pendientes de revisión del alumno.
+> Redactado con ayuda de IA. Interpretaciones revisadas por el alumno el 30-11-2026.
 
 ## 1. Entorno
 
@@ -118,7 +118,7 @@ Las dos imágenes comparten 186,1 MB, así que sus tamaños no se suman directam
 
 ### Electricidad: hipótesis, no mediciones
 
-**No se ha medido potencia ni energía del equipo.** Supuestos que debes ajustar: 65 W durante el procesamiento, 20 W en reposo y 0,15 €/kWh.
+**No se ha medido potencia ni energía del equipo.** Supuestos: 65 W durante el procesamiento, 20 W en reposo y 0,15 €/kWh.
 
 | Escenario mensual | Cálculo | Energía | Coste |
 |---|---|---:|---:|
@@ -136,7 +136,7 @@ Con estos supuestos pesaría mucho más tener el equipo encendido que ejecutar e
 | Incidencias con esquema | Avro | Esquema explícito con un campo opcional (`note`) |
 | Motor a esta escala | pandas | Ejecución puntual más rápida y entorno más ligero. Revisar si crecen el volumen o las ejecuciones repetidas en una misma sesión |
 
-## 8. Pendiente
+## 8. Mediciones no realizadas
 
 - Repetir el pipeline de los perfiles para tener medianas.
 - Comparar los motores leyendo las mismas columnas y medir la memoria de Spark.

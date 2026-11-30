@@ -21,8 +21,6 @@ Cada alumno desarrolla el proyecto completo en un repositorio de su propia cuent
 
 ## Registro de trabajo
 
-| Fecha | Tarea y decisión | Issue / PR / commit | Comprobación realizada | Qué puedo explicar |
-|---|---|---|---|---|
-| Por completar | | | | |
+No se llevó un registro de trabajo durante el proyecto. Las aportaciones registradas en Git están en el apartado 7.3 del [informe](reports/informe.md).
 
 Debes poder explicar el flujo completo. El número de commits no mide por sí solo el aprendizaje. Entrega al profesor la URL de tu repositorio y dale acceso si es privado.
