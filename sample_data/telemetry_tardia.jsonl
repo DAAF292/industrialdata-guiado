@@ -1,0 +1,1 @@
+{"event_id": "2707bf5f0811f32e045952c0", "sensor_id": "M01_temperature", "machine_id": "M01", "timestamp_utc": "2026-01-12T00:30:00Z", "variable": "temperature", "value": 50.0063, "unit": "°C", "ingested_at_utc": "2026-01-13T01:00:00Z"}

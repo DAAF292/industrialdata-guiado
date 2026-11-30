@@ -1,0 +1,3 @@
+maintenance_id,machine_id,start_utc,end_utc,planned,intervention_type
+MT01,M05,2026-01-12T05:00:00Z,2026-01-12T05:10:00Z,true,inspeccion_programada
+MT02,M06,2026-01-12T06:10:00Z,2026-01-12T06:20:00Z,false,revision_posterior

@@ -1,38 +1,40 @@
 # Verificación
 
-Ejecutada el 28-11-2026 con Docker sobre el commit `d4202f2`. Las ejecuciones las lanzó el asistente de IA; el alumno debe repetirlas antes de entregar.
+Ejecutada con Docker el 28-11-2026 y el 30-11-2026. El código de la práctica es el del commit `d4202f2`. Las ejecuciones las lanzó el asistente de IA.
 
 ## Resultados
 
-| Comprobación | Resultado |
-|---|---|
-| `scripts/check_infra.py` y `pytest -m infra` | Correcto; 4 pruebas de infraestructura pasan |
-| `pytest` (todas las pruebas) | 79 de 79 pasan (incluyen las 4 anteriores) |
-| Primera carga (PostgreSQL) | 31 697 entradas = 31 691 nuevas + 1 duplicada + 5 rechazadas; 6 episodios |
-| Segunda carga | 0 nuevas, 31 692 duplicadas, 5 rechazadas; 31 691 observaciones |
-| Lote tardío | 31 698 entradas; 1 nueva; 31 692 observaciones; 6 episodios |
-| Recreación de contenedores | Mismos recuentos antes y después ([antes](evidencias/persistence_before.json), [después](evidencias/persistence_after.json)) |
-| Spark frente a pandas | Equivalentes en los tres tamaños ([rendimiento](rendimiento.md)) |
-| Panel | Responde en `127.0.0.1:8503`; la primera vista muestra 6 episodios y no se registraron errores de consola |
+| Fecha | Comprobación | Resultado |
+|---|---|---|
+| 28-11 | `scripts/check_infra.py` y `pytest -m infra` | Correcto; 4 pruebas |
+| 28-11 | `pytest` completo | 79 de 79 (incluyen las 4 anteriores) |
+| 28-11 | Primera carga con PostgreSQL | 31 697 entradas = 31 691 nuevas + 1 duplicada + 5 rechazadas; 6 episodios |
+| 28-11 | Segunda carga | 0 nuevas; 31 692 duplicadas; 31 691 observaciones |
+| 28-11 | Lote tardío | 31 698 entradas; 1 nueva; 31 692 observaciones; 6 episodios |
+| 28-11 | Recreación de contenedores | Mismos recuentos ([antes](evidencias/persistence_before.json), [después](evidencias/persistence_after.json)) |
+| 28-11 | Spark frente a pandas | Equivalentes en tres tamaños ([rendimiento](rendimiento.md)) |
+| 30-11 | Reinicio de Docker Desktop (`docker desktop restart`) sin regenerar datos | Mismos recuentos y mismo SHA256 de `current.json` ([antes](evidencias/persistence_motor_before.json), [después](evidencias/persistence_motor_after.json)). No se reinició Windows |
+| 30-11 | Clon limpio de GitHub (commit `ba82fe0`), proyecto, volumen y puerto nuevos | Configuración, construcción, servicios, infraestructura, simulador, pipeline (6 episodios), 79 de 79 pruebas y panel HTTP 200. La construcción pudo reutilizar la caché de capas de Docker |
+| 30-11 | Panel: tres vistas y filtro de máquinas | Correcto; al quitar M01 los episodios pasan de 6 a 5; sin errores de consola. No se probó el filtro de periodo |
 
 ## Pruebas de aceptación
 
 | Caso | Evidencia | Estado |
 |---|---|---|
-| P01 arranque | Construcción, infraestructura, simulador y pipeline | Correcto, con matiz: falta repetirlo desde un clon limpio final |
+| P01 arranque | Clon limpio del 30-11 | Correcto (posible caché de construcción) |
 | P02 repetición | `test_idempotence_and_late` y segunda carga real | Correcto |
 | P03 reconciliación | `test_quality_counts` e informes de carga | Correcto |
-| P04 integración | `test_join_totals_and_rejections` | Correcto; falta explicar el modelo |
-| P05 escenarios | `test_expected_episodes` | Correcto |
-| P06 datos tardíos | `test_idempotence_and_late` y carga real del lote tardío | Correcto |
+| P04 integración | `test_join_totals_and_rejections`; 17 220 unidades correctas y 89 rechazadas antes y después | Correcto |
+| P05 escenarios | `test_expected_episodes` y panel | Correcto |
+| P06 datos tardíos | `test_idempotence_and_late` y carga real | Correcto |
 | P07 energía | Pruebas A5 y `test_constant_power_and_gap` | Correcto |
 | P08 denominadores | Pruebas A6 y `test_zero_and_missing_production` | Correcto |
-| P09 persistencia | Capturas antes y después | **Parcial:** se recrearon los contenedores; no se reinició el motor de Docker |
-| P10 formatos y motores | `test_avro_parquet_roundtrip`, benchmark y comparación con Spark | Correcto |
+| P09 persistencia | Recreación de contenedores y reinicio de Docker Desktop | Correcto |
+| P10 formatos y motores | `test_avro_parquet_roundtrip`, benchmark y Spark | Correcto |
 | P11 fallo controlado | `test_failed_run_keeps_pointer` | Correcto |
 
-## Pendiente
+## Capturas
 
-- Repetir P01 desde un clon limpio al terminar la entrega.
-- Reiniciar Docker Desktop entre las capturas `before` y `after` (P09).
-- Revisar en el panel las vistas «Producción y energía» y «Calidad y trazabilidad», y los filtros.
+![Incidencias](../docs/capturas/panel_incidencias.jpg)
+![Producción y energía](../docs/capturas/panel_energia.jpg)
+![Calidad y trazabilidad](../docs/capturas/panel_calidad.jpg)

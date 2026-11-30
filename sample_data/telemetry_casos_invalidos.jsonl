@@ -1,0 +1,6 @@
+{"event_id": "f5d7cdf048cfb1858fa93be0", "sensor_id": "M01_temperature", "machine_id": "M01", "timestamp_utc": "2026-01-12T00:00:00Z", "variable": "temperature", "value": 50.0139, "unit": "°C", "ingested_at_utc": "2026-01-12T00:01:00Z"}
+{"event_id": "conflict_001", "sensor_id": "M01_temperature", "machine_id": "M01", "timestamp_utc": "2026-01-12T00:00:00Z", "variable": "temperature", "value": 70, "unit": "°C", "ingested_at_utc": "2026-01-12T00:01:00Z"}
+{"event_id": "bad_date", "sensor_id": "M01_temperature", "machine_id": "M01", "timestamp_utc": "fecha inválida", "variable": "temperature", "value": 50.0139, "unit": "°C", "ingested_at_utc": "2026-01-12T00:01:00Z"}
+{"event_id": "bad_unit", "sensor_id": "M01_temperature", "machine_id": "M01", "timestamp_utc": "2026-01-12T00:00:00Z", "variable": "temperature", "value": 50.0139, "unit": "unknown", "ingested_at_utc": "2026-01-12T00:01:00Z"}
+{"event_id": "bad_machine", "sensor_id": "M01_temperature", "machine_id": "M999", "timestamp_utc": "2026-01-12T00:00:00Z", "variable": "temperature", "value": 50.0139, "unit": "°C", "ingested_at_utc": "2026-01-12T00:01:00Z"}
+{broken json

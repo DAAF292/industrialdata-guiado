@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "machines": 6,
+  "minutes": 1440,
+  "start": "2026-01-12T00:00:00Z",
+  "end": "2026-01-13T00:00:00Z",
+  "schema_version": "1.0",
+  "files": [
+    {
+      "path": "escenarios_esperados.json",
+      "sha256": "13ce3735129a0d2d3da313ab5a7bd2277f6e6e670c3313f7270dfcb94eec3dcc",
+      "physical_lines": 38
+    },
+    {
+      "path": "late/telemetry_002.jsonl",
+      "sha256": "c983dbe6063cdac4b753c9dc78cb09212139922e659a75187a5f4539c69e9f9c",
+      "physical_lines": 1
+    },
+    {
+      "path": "raw/maintenance.csv",
+      "sha256": "8f3506ef59dafc0b37038d572e027f3ec6cb18fe849fbbb0669a89e896bbbc29",
+      "physical_lines": 3
+    },
+    {
+      "path": "raw/production.csv",
+      "sha256": "99871688a193e10538e6b90513bb25f45a93835761186597a310d9dd4c14b290",
+      "physical_lines": 8641
+    },
+    {
+      "path": "raw/telemetry_001.jsonl",
+      "sha256": "e81629120931db6de9cbfba74a1583f25a7d42b74f7347649242a321cc2d99db",
+      "physical_lines": 31697
+    }
+  ]
+}

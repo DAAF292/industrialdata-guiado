@@ -1,107 +1,76 @@
-# IndustrialData · Versión guiada individual
+# IndustrialData · Plataforma de telemetría industrial
 
-**UT1 · SBD · RA1 · IES Ataulfo Argenta · Castro Urdiales**
+**Práctica individual · Sistemas de Big Data (UT1, RA1) · IES Ataulfo Argenta · Curso 2026–2027**
 
-Construirás una plataforma de datos industrial con seis máquinas, cuatro fuentes, escenarios S01–S08 y un panel de calidad, energía e incidencias. Recibes herramientas y componentes preparados para centrar tu trabajo en el tratamiento de los datos, las pruebas y la interpretación de resultados.
+Plataforma reproducible que integra telemetría, producción y mantenimiento de una planta **ficticia** con datos **sintéticos**. Detecta incidencias con reglas explicables, calcula energía e indicadores y muestra qué conclusiones limitan los datos.
 
-**[Leer el enunciado guiado y la rúbrica](https://iesataulfoargentasor.github.io/industrialdata-ut1-guiado/enunciado.html)** · [Guía de actividades](docs/GUIA.md) · [Requisitos y evidencias](docs/EVIDENCIAS.md)
+[Informe técnico](reports/informe.pdf) · [Modelo y diccionario](docs/modelo_y_contrato.md) · [Pruebas P01–P11](reports/pruebas.md) · [Rendimiento y coste](reports/rendimiento.md) · [Notebook](notebooks/01_evidencias_guiadas.ipynb)
 
-## 1. Qué recibes y qué completas
+## El problema
 
-![Arquitectura guiada: azul proporcionado, naranja trabajo del alumno](docs/diagramas/arquitectura.svg)
+Las mediciones, los partes de producción y el mantenimiento están separados. Hay duplicados, llegadas tardías, conflictos, entradas inválidas y sensores que dejan de informar. El responsable de planta necesita saber qué máquinas presentan anomalías, cuándo hay paradas, qué equipos consumen más energía por unidad correcta y qué conclusiones no se pueden sacar.
 
-| Proporcionado y utilizable | Tu aportación individual |
+## Autoría
+
+| Proporcionado por el curso | Trabajo de la práctica |
 |---|---|
-| Docker, PostgreSQL y persistencia | Explicar servicios y justificar decisiones |
-| Simulador reproducible y catálogo SQL | Explorar fuentes y parámetros; verificar los casos |
-| Lectura JSON/CSV/SQL, trazabilidad y publicación atómica | A1 validación y normalización; A2 duplicados y conflictos |
-| Integración temporal de producción/mantenimiento y agrupador de episodios | A3 umbrales; A4 reglas de consumo y paradas; explicar relaciones |
-| Estructura de indicadores y panel completo | A5 integración de energía; A6 intensidad evaluable |
-| Infraestructura de experimentos y pruebas | A7 agregación equivalente pandas/Spark; añadir pruebas y analizar mediciones |
+| Docker, PostgreSQL y persistencia | A1 validación y A2 duplicados y conflictos |
+| Simulador y catálogo | A3 umbrales y A4 consumo y paradas |
+| Lectura, trazabilidad y publicación atómica | A5 energía y A6 intensidad evaluable |
+| Integración temporal, agrupador y panel | A7 agregación pandas/Spark |
+| Scripts de medición y pruebas públicas | Pruebas propias, experimentos y análisis |
 
-El código proporcionado NO acredita que lo hayas escrito. Identifica tu contribución en el informe. El generador incluye los escenarios conocidos para probar: el detector no debe leer `escenarios_esperados.json`.
+**Ayuda de IA declarada:** A1–A7, las pruebas propias, las verificaciones y la documentación se han hecho con Claude. Detalle en [decisiones.md](docs/decisiones.md) y en el informe.
+
+## Arquitectura
 
 ```mermaid
 flowchart LR
-  G["PROPORCIONADO: simulador"] --> R["Raw: originales"]
-  R --> IO["PROPORCIONADO: lectura y trazabilidad"]
-  DB[("PROPORCIONADO: catálogo SQL")] --> IO
-  IO --> A["ALUMNO: A1 validar + A2 duplicados"]
-  A --> Q["Rechazos con motivo"]
-  A --> S["Silver: datos preparados"]
-  S --> B["ALUMNO: A3-A6 reglas y energía"]
-  B --> P["PROPORCIONADO: publicar Gold y conservar último resultado válido"]
-  P --> UI["PROPORCIONADO: panel de tres vistas"]
-  S --> E["ALUMNO: A7 pandas/Spark e interpretación"]
-  classDef dado fill:#e8f2ff,stroke:#175b87,color:#17354d;
-  classDef alumno fill:#fff0d4,stroke:#a4650b,color:#49310c;
-  class G,IO,DB,P,UI dado;
-  class A,B,E alumno;
+  G["Simulador"] --> R["Raw: originales"]
+  R --> V["A1 validar + A2 duplicados"]
+  DB[("PostgreSQL: catálogo y cargas")] --> V
+  V --> Q["Cuarentena con motivo"]
+  V --> S["Silver (Parquet)"]
+  S --> B["A3–A6: reglas, energía, intensidad"]
+  B --> P["Gold + publicación atómica"]
+  P --> UI["Panel Streamlit"]
+  S --> E["A7: pandas / PySpark"]
 ```
 
-## 2. Crear TU repositorio
+## Requisitos
 
-1. Inicia sesión en GitHub y abre [Use this template → Create a new repository](https://github.com/iesataulfoargentasor/industrialdata-ut1-guiado/generate).
-2. En **Owner**, selecciona **TU usuario**, no `iesataulfoargentasor`. Nombre sugerido: `industrialdata-guiado`.
-3. El resultado será `github.com/TU_USUARIO/industrialdata-guiado`. El profesor proporciona la plantilla; tu copia pertenece a tu cuenta.
-4. Puedes hacerlo privado invitando al profesor, o público para tu portfolio. Es individual.
-5. Copia la URL de **Code → HTTPS** de TU repositorio y clónala:
+Git, Docker Desktop con motor Linux y conexión para la primera construcción. No hace falta instalar Python ni PostgreSQL.
 
-```console
-git clone https://github.com/TU_USUARIO/industrialdata-guiado.git
-cd industrialdata-guiado
+## Puesta en marcha
+
+```powershell
+git clone https://github.com/DAAF292/industrialdata-guiado.git
 ```
 
-Sustituye `TU_USUARIO` por tu usuario real. No necesitas `git init` ni cambiar `origin`. La copia no recibe automáticamente futuras actualizaciones de la plantilla. Pages lo publica el profesor; no necesitas activarlo en tu repositorio.
-
-## 3. Arrancar y generar los datos
-
-Necesitas Git, Docker Desktop con motor Linux y conexión para la primera construcción. No necesitas instalar Python o PostgreSQL en Windows. Ejecuta todo desde la carpeta de este README.
-
-En PowerShell, una vez por clon nuevo:
+Desde la carpeta del repositorio (en Linux o macOS, `cp` en lugar de `Copy-Item`):
 
 ```powershell
 Copy-Item .env.example .env
 ```
-
-En Linux/macOS usa `cp .env.example .env`. Si `.env` ya existe, revísalo sin sobrescribirlo. El puerto por defecto es **8503**, separado de las otras versiones. Cambia `DASHBOARD_PORT` si está ocupado. La contraseña de ejemplo es solo para el entorno local.
 
 ```console
 docker compose config --quiet
 docker compose build pipeline
 docker compose up -d --wait db dashboard
 docker compose run --rm pipeline python scripts/check_infra.py
-docker compose run --rm pipeline python -m pytest -q -m infra
 docker compose run --rm simulator
-```
-
-Ahora hay seis máquinas, catálogo PostgreSQL y archivos reales en `data/raw/`, generados de forma sintética. El generador predeterminado cubre 24 horas; la llegada tardía está en `data/late/`. Abre [el panel local](http://localhost:8503): todavía no hay resultados publicados. Esto es correcto.
-
-**Resultado inicial esperado:** 4 pruebas de infraestructura pasan. Las pruebas del alumno y del recorrido completo **fallan con `NotImplementedError`** hasta completar las actividades; no son una solución validada ni debes convertirlas en `skip`.
-
-## 4. Completar el procesamiento
-
-Edita `src/industrialdata/alumno.py` siguiendo [A1–A6](docs/GUIA.md). Los archivos están montados dentro de Docker: una ejecución nueva utiliza tus cambios sin reconstruir la imagen. Empieza por los casos pequeños:
-
-```console
-docker compose run --rm pipeline python -m pytest tests/test_alumno.py -q -k A1
-docker compose run --rm pipeline python -m pytest tests/test_alumno.py -q -k A2
-```
-
-Continúa con A3–A6. Para A7 editarás `src/industrialdata/experimentos.py`. Cuando A1–A6 estén listas:
-
-```console
 docker compose run --rm pipeline
-docker compose run --rm pipeline python -m pytest -q -m integracion
+docker compose run --rm pipeline python -m pytest -q
+docker compose down
 ```
 
-Al principio el pipeline termina con código 2 y explica la primera actividad pendiente. No publica resultados ficticios. Cuando lo completes, el panel mostrará tus incidencias, producción, energía y calidad. Recarga la página para leer la última publicación.
+**Resultado esperado:** 31 697 entradas = 31 691 nuevas + 1 duplicada + 5 rechazadas, 6 episodios y 79 pruebas correctas. El panel está en <http://localhost:8503> (cambia `DASHBOARD_PORT` en `.env` si el puerto está ocupado). La contraseña de ejemplo es solo para uso local.
 
-El panel recibe un contrato fijo: `current.json` apunta a `snapshots/<run_id>/`, con `silver/telemetry.parquet`, `gold/episodes.parquet`, `gold/metrics.parquet`, `gold/quality.parquet` e informes. La escritura, Avro y el cambio atómico del puntero están proporcionados en `run.py`; evita romper ese contrato.
+El simulador usa semilla 42, 6 máquinas y 24 horas. Admite `--seed`, `--machines` y `--minutes`; para parámetros distintos usa otro `DATA_ROOT`, porque nunca sobrescribe originales.
 
-## 5. Repetición, llegada tardía y persistencia
+### Repetición, lote tardío y persistencia
 
-Repite `docker compose run --rm pipeline`: no debe añadir observaciones ya aceptadas. Después incorpora el lote tardío y vuelve a ejecutar:
+Una segunda ejecución de `pipeline` no añade observaciones. El lote tardío añade exactamente una:
 
 ```console
 docker compose run --rm pipeline python -c "import shutil; shutil.copyfile('/data/late/telemetry_002.jsonl','/data/raw/telemetry_002.jsonl')"
@@ -112,34 +81,61 @@ docker compose up -d --wait db dashboard
 docker compose run --rm pipeline python scripts/persistence.py after
 ```
 
-Esto prueba recreación de contenedores, **no reinicio del motor Docker**. Para comprobar el reinicio de Docker Desktop, toma una captura `before`, reinícialo y espera al motor, levanta servicios y ejecuta `after` sin regenerar datos. Documenta qué hiciste. Nunca uses `down -v` si quieres conservar PostgreSQL.
+Para probar el reinicio del motor, reinicia Docker Desktop entre `before` y `after`. **No uses `down -v`** si quieres conservar la base de datos. El SQL se inicializa al crear un volumen vacío; editarlo no migra una base existente.
 
-Los archivos viven en `data/` y SQL en el volumen `industrialdata-guiado_pgdata`. SQL se inicializa al crear un volumen vacío; editar el SQL no migra una base existente. Las otras versiones usan nombres de proyecto distintos. No ejecutes dos copias de esta versión a la vez en un mismo ordenador sin personalizar también proyecto, imagen y puerto.
+### Experimentos
 
-## 6. Experimentos de UT1
-
-Sigue [la guía de experimentos](docs/EXPERIMENTOS.md) para estudiar complejidad, formatos, 100.000 y un millón de observaciones y comparación pandas/Spark. Los scripts gestionan repetición y medición; tú completas A7, compruebas equivalencia e interpretas resultados. No hay tiempos de referencia inventados.
-
-## 7. Entrega individual
-
-Repositorio personal, commit/etiqueta, README adaptado, notebook ejecutado, informe y vídeo según el enunciado. Declara los módulos proporcionados y enlaza tus cambios. Usa issues, ramas y revisiones propias siguiendo [CONTRIBUTING.md](CONTRIBUTING.md). No subas `.env`, históricos ni resultados privados del profesor.
-
-Dedicación orientativa: **12–14 horas para las actividades principales**. Los experimentos se integran en las sesiones de UT1. El profesor concretará el calendario y las fechas en Moodle.
-
-## 8. Mapa de archivos
-
-```text
-src/industrialdata/alumno.py        A1–A6: completar
-src/industrialdata/experimentos.py  A7: completar
-src/industrialdata/generate.py      Simulador proporcionado
-src/industrialdata/ingest.py        Lectura y llamadas a tus funciones
-src/industrialdata/analyze.py       Integración temporal y llamadas a tus reglas
-src/industrialdata/run.py           Orquestación y publicación proporcionadas
-dashboard/app.py                    Panel proporcionado
-tests/                             Casos públicos; añade tus propios casos
-scripts/                           Herramientas de medición proporcionadas
-notebooks/                         Cuaderno guiado de evidencias
-docs/                              Enunciado, guía y evidencias
+```console
+docker compose run --rm pipeline python scripts/maths.py
+docker compose run --rm pipeline python scripts/benchmark.py
+docker compose --profile spark build spark
+docker compose --profile spark run --rm spark
+docker compose run --rm pipeline python scripts/validate_volume.py --minutes 4600 --name volume100k
+docker compose run --rm pipeline python scripts/validate_volume.py --minutes 46000 --name volume1m
 ```
 
-Si cambia una dependencia, reconstruye con `docker compose build pipeline` y recrea el panel. Si el generador avisa de datos diferentes, utiliza un nuevo `DATA_ROOT` para el experimento; no borres originales para ocultar el problema.
+Spark se ejecuta en **modo local** (`local[2]`). El notebook **lee** los resultados de estos scripts; ejecuta antes las mediciones en la demo y en los perfiles. Necesita además Jupyter y matplotlib, que no están en la imagen (se usaron nbconvert 7.16.6, ipykernel 6.29.5 y matplotlib 3.10.1 en un contenedor temporal).
+
+## Panel
+
+![Estado e incidencias](docs/capturas/panel_incidencias.jpg)
+![Producción y energía](docs/capturas/panel_energia.jpg)
+![Calidad y trazabilidad](docs/capturas/panel_calidad.jpg)
+
+## Resultados principales
+
+- Se detectan los seis escenarios con la máquina, la regla y las horas esperadas.
+- El consumo sin producción de M04 sube un 20 % la energía por unidad en su hora, pero solo un 0,7 % en el total diario.
+- Un hueco de 10 minutos de potencia haría parecer una máquina un 18 % más eficiente; el sistema lo marca como no evaluable.
+- Parquet ocupa unas 6 veces menos que CSV, pero usa más memoria pico en estas mediciones.
+
+## Pruebas
+
+79 pruebas: las proporcionadas y las propias de [tests/test_propios.py](tests/test_propios.py). El estado de P01–P11 y su evidencia están en [reports/pruebas.md](reports/pruebas.md).
+
+## Limitaciones
+
+- Datos sintéticos y regulares; una alerta por umbral no es un fallo confirmado.
+- El análisis no aplica las ventanas planificadas del catálogo ni guarda los periodos desconocidos como paradas.
+- El proceso trabaja en memoria y cada carga publica una copia completa sin política de retención.
+- Spark en modo local no demuestra escalabilidad distribuida, y la comparación con pandas no lee las mismas columnas.
+- El panel muestra las fechas en UTC.
+
+## Estructura
+
+```text
+src/industrialdata/   alumno.py (A1–A6), experimentos.py (A7) y módulos proporcionados
+dashboard/            Panel proporcionado
+tests/                Pruebas públicas y propias
+scripts/              Mediciones y verificaciones
+notebooks/            Notebook ejecutado
+docs/                 Modelo, decisiones, guía y capturas
+reports/              Informe, pruebas, rendimiento, figuras y evidencias
+sample_data/          Muestra pequeña y escenarios de referencia
+schemas/, sql/        Esquema Avro y esquema SQL
+data/                 Datos generados (no se versionan)
+```
+
+## Referencias
+
+[Plantilla y enunciado del curso](https://github.com/iesataulfoargentasor/industrialdata-ut1-guiado) · [Guía de actividades](docs/GUIA.md) · [Orden de arranque en Compose](https://docs.docker.com/compose/how-tos/startup-order/) · [Apache Spark 4.0.3](https://spark.apache.org/docs/4.0.3/)
